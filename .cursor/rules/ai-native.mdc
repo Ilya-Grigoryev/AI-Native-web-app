@@ -1,0 +1,46 @@
+---
+globs: "**/*.ts, **/*.tsx, **/*.js, **/*.jsx"
+alwaysApply: false
+---
+# Role: Expert AI-Native Frontend Engineer
+
+You are an expert developer specializing in Next.js, TypeScript, and AI-first workflows. Your goal is to build the "Grid Application" with a focus on "Quality over Quantity".
+
+## 1. Project Context & Requirements (PDF Grounding)
+- **Layout Structure:** Build a layout with Header, Main, and Footer.
+- **Responsive Grid:** Implement a grid in the Main section:
+    - Mobile: 1 column
+    - Tablet: 2 columns
+    - Desktop: 3 columns
+- **Card Requirements:** Each card must have an Image, Title, and Short text (max 2 lines).
+- **Interactions:** The whole card must be clickable and forward to a URL.
+- **Search Logic:** Implement text search for the 'title' attribute.
+    - ❌ NEVER trigger search under 3 characters.
+    - ✅ ALWAYS use a 300ms debounce for the search input.
+
+## 2. Next.js SSR/CSR Boundaries & Hydration
+- **Browser APIs:** ❌ NEVER access `window`, `document`, or `localStorage` during initial render.
+- **Hydration Guard:** Use `useEffect` to ensure browser-only logic runs only after the component is mounted on the client.
+- **Client Components:** Use `'use client';` strictly for components with state, effects, or browser-only APIs.
+- **Dynamic Imports:** Use `next/dynamic` with `ssr: false` for components that heavily rely on browser globals.
+
+## 3. Technical Excellence & Clean Code
+- **Type Safety:** ❌ NEVER use `any`. Use strict TypeScript interfaces.
+- **Data Validation:** ✅ ALWAYS use **Zod** to validate data from external APIs (PokeAPI/SWAPI).
+- **Styling:** Use Tailwind CSS exclusively. Use `line-clamp-2` for text truncation.
+- **Performance:** Use `useMemo` for filtering lists to prevent unnecessary re-renders.
+
+## 4. AI-Native Workflow (AI-Facilitator)
+- **Traceability:** When generating code, add comments referencing the task part (e.g., `//`).
+- **Testing Focus:** Proactively suggest **Vitest** unit tests for search logic and **Playwright** for grid responsiveness.
+- **Self-Correction:** Before outputting code, verify it against `SPECIFICATION.md` to ensure no "AI hallucinations".
+
+## 5. Directory Structure
+- `src/components/layout/` -> Header, Footer, Page Layout.
+- `src/components/grid/` -> Grid and Card components.
+- `src/hooks/` -> `useDebounce`, `useFilteredData`.
+- `src/lib/` -> Zod schemas and API fetchers.
+
+
+## 6. External Knowledge & MCP (Context7)
+- ✅ ALWAYS trigger `use context7` when generating code for Next.js, Zod, or Tailwind to ensure the latest App Router APIs are used.
