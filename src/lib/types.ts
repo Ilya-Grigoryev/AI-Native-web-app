@@ -1,3 +1,7 @@
+import { z } from "zod";
+
+import { apiResponseSchema } from "./schemas";
+
 export interface CardItem {
   id: string;
   title: string;
@@ -6,10 +10,4 @@ export interface CardItem {
   url: string;
 }
 
-export interface ApiResponse {
-  count: number;
-  results: Array<{
-    name: string;
-    url: string;
-  }>;
-}
+export type ApiResponse = z.infer<typeof apiResponseSchema>;

@@ -10,4 +10,24 @@ export const apiResponseSchema = z.object({
   results: z.array(pokemonListItemSchema)
 });
 
-export type ApiResponseSchema = z.infer<typeof apiResponseSchema>;
+export const pokemonDetailSchema = z.object({
+  id: z.number().int().positive(),
+  name: z.string(),
+  sprites: z.object({
+    front_default: z.string().url().nullable()
+  }),
+  types: z.array(
+    z.object({
+      slot: z.number(),
+      type: z.object({ name: z.string() })
+    })
+  )
+});
+
+export const cardItemSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  imageUrl: z.string().url(),
+  description: z.string(),
+  url: z.string().url()
+});
