@@ -4,16 +4,16 @@ overview: Implement client-side filtering with strict performance constraints.
 todos:
   - id: 4c5d6e7f-0123-4edc-d0e1-2f3a4b5c6d7e
     content: Create a custom hook src/hooks/useDebounce.ts with a 300ms delay.
-    status: pending
+    status: completed
   - id: 7f8a9b0c-1234-4fed-e1f2-3a4b5c6d7e8f
     content: "Create src/components/ui/SearchInput.tsx: A controlled input field."
-    status: pending
+    status: completed
   - id: 0c1d2e3f-2345-4dfe-f2a3-4b5c6d7e8f9a
     content: Integrate SearchInput with DataGrid to filter cards by title.
-    status: pending
+    status: completed
   - id: 3f4a5b6c-3456-4edf-a3b4-5c6d7e8f9a0b
     content: "CRITICAL: Filter logic must ONLY trigger if input length is >= 3 characters. Otherwise, show full list."
-    status: pending
+    status: completed
 isProject: false
 ---
 
