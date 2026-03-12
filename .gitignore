@@ -10,3 +10,7 @@ out/
 
 # MacOS
 .DS_Store
+
+# Testing
+test-results/
+playwright-report/
